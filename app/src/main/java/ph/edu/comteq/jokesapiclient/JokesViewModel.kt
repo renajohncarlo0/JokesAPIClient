@@ -52,4 +52,31 @@ class JokesViewModel: ViewModel() {
         }
     }
 
+    fun deleteJoke(id: Int){
+        viewModelScope.launch {
+            try{
+                api.deleteJoke(id)
+                getJokes()
+            }catch (e: Exception){
+                _uiState.value = JokesUiState.Error(
+                    "Failed to delete joke: ${e.message ?: "Unknown Error"}"
+                )
+            }
+        }
+    }
+
+    fun updateJoke(id: Int, setup: String, punchline: String){
+        viewModelScope.launch {
+            try{
+                val updatedJoke = Joke(id = id, setup = setup, punchline = punchline)
+                api.updateJoke(id, updatedJoke)
+                getJokes()
+            }catch (e: Exception){
+                _uiState.value = JokesUiState.Error(
+                    "Failed to update joke: ${e.message ?: "Unknown Error"}"
+                )
+            }
+        }
+    }
+
 }
